@@ -1,0 +1,6 @@
+# build memory probe, Eyevinn/osaas-maker#321
+FROM python:3.12-alpine
+
+RUN python3 -c "import time; held = []; [(held.append(b'\x01' * (256 * 1024 * 1024)), print(len(held) * 256, 'MiB', flush=True), time.sleep(3)) for _ in range(26)]"
+
+RUN printf 'probe: the step over the limit was %s stopped\n' not && exit 1
